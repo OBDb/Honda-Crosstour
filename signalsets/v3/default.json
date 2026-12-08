@@ -9,6 +9,15 @@
     { "hdr": "DA60", "type": "cluster" }
   ],
   "commands": [
+{ "hdr": "DA0E", "rax": "0E", "dbg": true, "cmd": {"22": "2610"}, "freq": 1,
+  "signals": [
+    {"id": "CROSSTOUR_GENERATOR_PCM", "path": "Engine", "fmt": {"bix": 184, "len": 8, "max": 100, "mul": 100, "div": 255, "unit": "percent" }, "name": "Generator"},
+    {"id": "CROSSTOUR_AC_CLU_PCM",    "path": "Engine", "fmt": {"bix": 262, "len": 1, "max": 1,                           "unit": "offon"   }, "name": "A/C clutch"}
+  ]},
+{ "hdr": "DA0E", "rax": "0E", "dbg": true, "cmd": {"22": "2611"}, "freq": 1,
+  "signals": [
+    {"id": "CROSSTOUR_AIRGAS_RAT_PCM", "path": "Engine", "fmt": {"bix": 64, "len": 16, "max": 29.4, "mul": 29.4, "div": 65535, "nullmax": 29.4, "unit": "scalar" }, "name": "Air/gas ratio"}
+  ]},
 { "hdr": "DA0E", "rax": "0E", "dbg": true, "cmd": {"22": "2612"}, "freq": 0.25,
   "signals": [
     {"id": "CROSSTOUR_CURRENT_GEAR_VAR_2", "path": "Transmission", "fmt": {"bix": 352, "len": 8, "max": 255, "unit": "scalar" }, "name": "Current gear var.2"},
@@ -17,6 +26,42 @@
 { "hdr": "DA0E", "rax": "0E", "dbg": true, "cmd": {"22": "2613"}, "freq": 1,
   "signals": [
     {"id": "CROSSTOUR_AC_P", "path": "Climate", "fmt": {"bix": 120, "len": 16, "max": 4000, "unit": "kilopascal" }, "name": "A/C pressure"}
+  ]},
+{ "hdr": "DA0E", "rax": "0E", "dbg": true, "cmd": {"22": "2660"}, "freq": 30,
+  "signals": [
+    {"id": "CROSSTOUR_ODO_PCM",   "path": "Trips",  "fmt": {"bix": 344, "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer"},
+    {"id": "CROSSTOUR_RUNTM_PCM", "path": "Clocks", "fmt": {"bix": 368, "len": 16, "max": 65535,    "unit": "seconds"    }, "name": "Time since engine start", "description": "How long it's been since the engine started. Layout and readings from the Civic."}
+  ]},
+{ "hdr": "DA0E", "rax": "0E", "dbg": true, "cmd": {"22": "2661"}, "freq": 1,
+  "signals": [
+    {"id": "CROSSTOUR_FUELAIR_CAR_PCM", "path": "Engine", "fmt": {"bix": 64, "len": 16, "max": 29.4, "div": 2229.08163265, "unit": "scalar" }, "name": "Fuel/air commanded equivalence ratio"}
+  ]},
+{ "hdr": "DA0E", "rax": "0E", "dbg": true, "cmd": {"22": "2662"}, "freq": 1,
+  "signals": [
+    {"id": "CROSSTOUR_KNOCK_CTRL_PCM", "path": "ECU",    "fmt": {"bix": 80,  "len": 8, "max": 2,   "mul": 2,   "div": 255, "unit": "scalar"  }, "name": "Knock control"},
+    {"id": "CROSSTOUR_VTC_DUTY_PCM",   "path": "Engine", "fmt": {"bix": 224, "len": 8, "max": 100, "mul": 100, "div": 255, "unit": "percent" }, "name": "Variable valve timing duty"}
+  ]},
+{ "hdr": "DA0E", "rax": "0E", "dbg": true, "cmd": {"22": "2663"}, "freq": 1,
+  "signals": [
+    {"id": "CROSSTOUR_MIS_CNT_1_VAR_3_PCM", "path": "Engine", "fmt": {"bix": 160, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Misfire count #1, variant 3"},
+    {"id": "CROSSTOUR_MIS_CNT_2_VAR_3_PCM", "path": "Engine", "fmt": {"bix": 176, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Misfire count #2, variant 3"},
+    {"id": "CROSSTOUR_MIS_CNT_3_VAR_3_PCM", "path": "Engine", "fmt": {"bix": 192, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Misfire count #3, variant 3"},
+    {"id": "CROSSTOUR_MIS_CNT_4_VAR_3_PCM", "path": "Engine", "fmt": {"bix": 208, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Misfire count #4, variant 3"},
+    {"id": "CROSSTOUR_MIS_1_PCM",           "path": "ECU",    "fmt": {"bix": 272, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Misfire count, cylinder 1"},
+    {"id": "CROSSTOUR_MIS_2_PCM",           "path": "ECU",    "fmt": {"bix": 288, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Misfire count, cylinder 2"},
+    {"id": "CROSSTOUR_MIS_3_PCM",           "path": "ECU",    "fmt": {"bix": 304, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Misfire count, cylinder 3"},
+    {"id": "CROSSTOUR_MIS_4_PCM",           "path": "ECU",    "fmt": {"bix": 320, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Misfire count, cylinder 4"}
+  ]},
+{ "hdr": "DA0E", "rax": "0E", "dbg": true, "cmd": {"22": "266C"}, "freq": 1,
+  "signals": [
+    {"id": "CROSSTOUR_MIS_CNT_1_VAR_1_PCM", "path": "Engine", "fmt": {"bix": 48, "len": 8, "max": 255, "unit": "scalar" }, "name": "Misfire count #1, variant 1"},
+    {"id": "CROSSTOUR_MIS_CNT_2_VAR_1_PCM", "path": "Engine", "fmt": {"bix": 56, "len": 8, "max": 255, "unit": "scalar" }, "name": "Misfire count #2, variant 1"},
+    {"id": "CROSSTOUR_MIS_CNT_3_VAR_1_PCM", "path": "Engine", "fmt": {"bix": 64, "len": 8, "max": 255, "unit": "scalar" }, "name": "Misfire count #3, variant 1"},
+    {"id": "CROSSTOUR_MIS_CNT_4_VAR_1_PCM", "path": "Engine", "fmt": {"bix": 72, "len": 8, "max": 255, "unit": "scalar" }, "name": "Misfire count #4, variant 1"}
+  ]},
+{ "hdr": "DA0E", "rax": "0E", "dbg": true, "cmd": {"22": "266D"}, "freq": 1,
+  "signals": [
+    {"id": "CROSSTOUR_AIR_FUEL_MIXTURE", "path": "Fuel", "fmt": {"bix": 72, "len": 8, "max": 127, "div": 2, "unit": "percent" }, "name": "Air-fuel mixture heater"}
   ]},
 { "hdr": "DA10", "rax": "10", "dbg": true, "cmd": {"22": "2666"}, "freq": 5,
   "signals": [
